@@ -1,0 +1,224 @@
+{
+  "domain": "h and n are integers, 1 <= h <= 7 and n >= 0 for the numerical conclusions. Each eligible endpoint contributes at most one.",
+  "claims": [
+    {
+      "id": "model",
+      "location": "Abstract; section 1",
+      "claim": "Ternary finite linear words, including the empty word. Mark i exactly once if at least one abelian square ends at i wholly inside the word, with half-length 1 through h and equal counts of each letter in its two halves.",
+      "evidence": "paper.tex, section 1",
+      "scope_of_check": "Definition. For 0000 at cap two the four square occurrences give three distinct ends."
+    },
+    {
+      "id": "uniform",
+      "location": "Theorem 1",
+      "claim": "For each fixed integer h from 1 to 7 and every integer n >= 0, lambda*n-(2*h-1) <= M_h(n) <= floor(lambda*n). The limiting density equals lambda.",
+      "evidence": "paper.tex, section 2; tables/density.tsv",
+      "scope_of_check": "Path telescoping and phase averaging applied to each certified row."
+    },
+    {
+      "id": "density-1",
+      "location": "Abstract; Theorem 1; Table 1 row 1",
+      "claim": "For h=1 the lower and upper coefficient is 0/1.",
+      "evidence": "tables/density.tsv; certificates/periods.tsv; certificates/potentials.txt",
+      "scope_of_check": "Upper bound independently checked by periodic phases. Zero upper bound and nonnegativity imply zero at every length.",
+      "checked_integers": {
+        "h": 1,
+        "vertices": 3,
+        "edges": 9,
+        "a": 0,
+        "b": 1,
+        "q": 0,
+        "p": 2
+      }
+    },
+    {
+      "id": "density-2",
+      "location": "Abstract; Theorem 1; Table 1 row 2",
+      "claim": "For h=2 the lower and upper coefficient is 0/1.",
+      "evidence": "tables/density.tsv; certificates/periods.tsv; certificates/potentials.txt",
+      "scope_of_check": "Upper bound independently checked by periodic phases. Zero upper bound and nonnegativity imply zero at every length.",
+      "checked_integers": {
+        "h": 2,
+        "vertices": 27,
+        "edges": 81,
+        "a": 0,
+        "b": 1,
+        "q": 0,
+        "p": 4
+      }
+    },
+    {
+      "id": "density-3",
+      "location": "Abstract; Theorem 1; Table 1 row 3",
+      "claim": "For h=3 the lower and upper coefficient is 0/1.",
+      "evidence": "tables/density.tsv; certificates/periods.tsv; certificates/potentials.txt",
+      "scope_of_check": "Upper bound independently checked by periodic phases. Zero upper bound and nonnegativity imply zero at every length.",
+      "checked_integers": {
+        "h": 3,
+        "vertices": 243,
+        "edges": 729,
+        "a": 0,
+        "b": 1,
+        "q": 0,
+        "p": 4
+      }
+    },
+    {
+      "id": "density-4",
+      "location": "Abstract; Theorem 1; Table 1 row 4",
+      "claim": "For h=4 the lower and upper coefficient is 2/13.",
+      "evidence": "tables/density.tsv; certificates/periods.tsv; certificates/potentials.txt",
+      "scope_of_check": "Upper bound independently checked by periodic phases. Independent finite window lower coefficient 2/13; the integer potential supplies the stated uniform bound.",
+      "checked_integers": {
+        "h": 4,
+        "vertices": 2187,
+        "edges": 6561,
+        "a": 2,
+        "b": 13,
+        "q": 6,
+        "p": 39
+      }
+    },
+    {
+      "id": "density-5",
+      "location": "Abstract; Theorem 1; Table 1 row 5",
+      "claim": "For h=5 the lower and upper coefficient is 2/13.",
+      "evidence": "tables/density.tsv; certificates/periods.tsv; certificates/potentials.txt",
+      "scope_of_check": "Upper bound independently checked by periodic phases. Independent finite window lower coefficient 2/13; the integer potential supplies the stated uniform bound.",
+      "checked_integers": {
+        "h": 5,
+        "vertices": 19683,
+        "edges": 59049,
+        "a": 2,
+        "b": 13,
+        "q": 6,
+        "p": 39
+      }
+    },
+    {
+      "id": "density-6",
+      "location": "Abstract; Theorem 1; Table 1 row 6",
+      "claim": "For h=6 the lower and upper coefficient is 2/13.",
+      "evidence": "tables/density.tsv; certificates/periods.tsv; certificates/potentials.txt",
+      "scope_of_check": "Upper bound independently checked by periodic phases. Independent finite window lower coefficient 2/13; the integer potential supplies the stated uniform bound.",
+      "checked_integers": {
+        "h": 6,
+        "vertices": 177147,
+        "edges": 531441,
+        "a": 2,
+        "b": 13,
+        "q": 6,
+        "p": 39
+      }
+    },
+    {
+      "id": "density-7",
+      "location": "Abstract; Theorem 1; Table 1 row 7",
+      "claim": "For h=7 the lower and upper coefficient is 2/9.",
+      "evidence": "tables/density.tsv; certificates/periods.tsv; certificates/potentials.txt",
+      "scope_of_check": "Upper bound independently checked by periodic phases. Independent local-window argument reaches lower coefficient 2/13. The full edge certificate supplies 2/9.",
+      "checked_integers": {
+        "h": 7,
+        "vertices": 1594323,
+        "edges": 4782969,
+        "a": 2,
+        "b": 9,
+        "q": 4,
+        "p": 18
+      }
+    },
+    {
+      "id": "boundary",
+      "location": "Abstract; Theorem 2",
+      "claim": "For h=7 and all n >= 0, 9*M_7(n) >= 2*n-23. At slope 2/9 the least integer constant is 23.",
+      "evidence": "certificates/boundary.txt.gz; compute.py",
+      "scope_of_check": "Independent second-stage verification of all short words, initial costs, labeled edges and the sharp bound."
+    },
+    {
+      "id": "witness",
+      "location": "Theorem 2; boundary checks",
+      "claim": "At h=7 the specified length-25 word has precisely three marked ends, at 7, 14 and 20.",
+      "evidence": "compute.py; paper.tex, section 3",
+      "scope_of_check": "Direct witness count. Its deficit excludes every smaller constant. The global inequality supplies sufficiency."
+    },
+    {
+      "id": "length-4",
+      "location": "Abstract; Tables 2 or 3; section 4",
+      "claim": "Cap four. M(0)=0. For n>=1, M(n)=floor((n+5)/13)+floor((n-1)/13). The least positive eventual period with integer increment is 13, with increment 2 from n=1. The earliest onset of this translation for every suffix component is 17.",
+      "evidence": "tables/base.tsv; tables/layers.tsv; compute.py",
+      "scope_of_check": "Base values and shift checked in the independent shift and attainment comparisons."
+    },
+    {
+      "id": "equality-4",
+      "location": "Section 4, corollary",
+      "claim": "For cap 4, the sharp integer constant is 14; a word attaining the line exists precisely at lengths 7+13*q, q a nonnegative integer.",
+      "evidence": "tables/base.tsv; tables/layers.tsv; paper.tex, corollary",
+      "scope_of_check": "Dedicated attainment comparison after disclosure."
+    },
+    {
+      "id": "length-5",
+      "location": "Abstract; Tables 2 or 3; section 4",
+      "claim": "Cap five. M(0)=0. For n>=1, M(n)=floor((n+5)/13)+floor((n-1)/13). The least positive eventual period with integer increment is 13, with increment 2 from n=1. The earliest onset of this translation for every suffix component is 19.",
+      "evidence": "tables/base.tsv; tables/layers.tsv; compute.py",
+      "scope_of_check": "Base values and shift checked in the independent shift and attainment comparisons."
+    },
+    {
+      "id": "equality-5",
+      "location": "Section 4, corollary",
+      "claim": "For cap 5, the sharp integer constant is 14; a word attaining the line exists precisely at lengths 7+13*q, q a nonnegative integer.",
+      "evidence": "tables/base.tsv; tables/layers.tsv; paper.tex, corollary",
+      "scope_of_check": "Dedicated attainment comparison after disclosure."
+    },
+    {
+      "id": "length-6",
+      "location": "Abstract; Tables 2 or 3; section 4",
+      "claim": "Cap six. M(0)=0. For n>=1, M(n)=floor((n+5)/13)+floor((n-1)/13). The least positive eventual period with integer increment is 13, with increment 2 from n=1. The earliest onset of this translation for every suffix component is 23.",
+      "evidence": "tables/base.tsv; tables/layers.tsv; compute.py",
+      "scope_of_check": "Dedicated independent second-stage comparison of the base and both layers."
+    },
+    {
+      "id": "equality-6",
+      "location": "Section 4, corollary",
+      "claim": "For cap 6, the sharp integer constant is 14; a word attaining the line exists precisely at lengths 7+13*q, q a nonnegative integer.",
+      "evidence": "tables/base.tsv; tables/layers.tsv; paper.tex, corollary",
+      "scope_of_check": "Derived from checked base values and translation; dedicated attainment report at the first stage."
+    },
+    {
+      "id": "length-7",
+      "location": "Abstract; Tables 2 or 3; section 4",
+      "claim": "Cap seven. For n=48+9*q+t, q>=0 and 0<=t<9, M(n)=M(48+t)+2*q. Table 3 supplies every value through length 56.",
+      "evidence": "tables/base.tsv; tables/layers.tsv; compute.py",
+      "scope_of_check": "Independent second-stage comparison of 57 base values and every component of the pair of layers."
+    },
+    {
+      "id": "equality-7",
+      "location": "Section 4, corollary",
+      "claim": "For cap 7, the sharp integer constant is 23; a word attaining the line exists precisely at lengths 25+9*q, q a nonnegative integer.",
+      "evidence": "tables/base.tsv; tables/layers.tsv; paper.tex, corollary",
+      "scope_of_check": "Derived from the base values and translation; the boundary witness checks one length."
+    },
+    {
+      "id": "literature",
+      "location": "Section 2, relation to earlier work",
+      "claim": "For references 1 to 3, periodization and a finite join check give all seven upper coefficients; the local lower coefficient at cap seven is 2/13.",
+      "evidence": "paper.tex, references 1 to 5",
+      "scope_of_check": "Conditional transfer with the stated finite constructions and counting convention. Reference 4 (Theorem 10) gives ternary avoidance for half-lengths at least six. Reference 5 (Conjecture 20) describes avoidance for half-lengths at least two as conjectural at the time of the 2023 survey."
+    },
+    {
+      "id": "lean",
+      "location": "Section 4, scope",
+      "claim": "L1: conditional finite-length bounds and the corresponding limit for any positive cap with an integer potential and an optimal labeled closed walk.",
+      "evidence": "Statements.lean; Lean-statements.md",
+      "scope_of_check": "Statement only."
+    }
+  ],
+  "not_claimed": [
+    "Numerical densities above cap seven or without a cap.",
+    "A single independent verification covering every numerical row in both directions.",
+    "Minimality of the cap-seven tail onset or period.",
+    "Lean proof terms for all seven numerical instances or the sharp additive constant."
+  ],
+  "remaining_obligations": [
+    "Fixed-environment replay of the formal proof development."
+  ]
+}

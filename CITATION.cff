@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite the article for the mathematical claims and this repository for the computational certificates."
+type: software
+title: "How often must a short abelian square end in a ternary word?"
+version: "1.0.0"
+date-released: "2026-12-11"
+license: Apache-2.0
+authors:
+  - family-names: Takimoto
+    given-names: Tatsuhiko
+repository-code: "https://github.com/tkmt-lab/ternary-abelian-square-endpoints"
+preferred-citation:
+  type: article
+  title: "How often must a short abelian square end in a ternary word?"
+  authors:
+    - family-names: Takimoto
+      given-names: Tatsuhiko
+  year: 2026
+  license: CC-BY-4.0
+  url: "https://github.com/tkmt-lab/ternary-abelian-square-endpoints"

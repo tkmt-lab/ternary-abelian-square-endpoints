@@ -1,0 +1,21 @@
+{
+  "title": "How often must a short abelian square end in a ternary word?",
+  "version": "1.0.0",
+  "publication_date": "2026-12-11",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "creators": [
+    {
+      "name": "Takimoto, Tatsuhiko"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/tkmt-lab/ternary-abelian-square-endpoints",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "<p>Mark a position in a finite ternary word if an abelian square of half-length at most h ends there (multiple squares ending at the same position leave a single mark). The paper determines the minimum asymptotic density of marked positions and the exact minimum number M_h(n) at every length n >= 0 for caps 1 <= h <= 7: 0 for h = 1, 2, 3; 2/13 for h = 4, 5, 6 (with identical sequences M_4 = M_5 = M_6); and 2/9 for h = 7, where M_7(n) increases by 2 every 9 letters from length 48 onward and the sharp uniform inequality 9 M_7(n) >= 2n - 23 first becomes an equality at length 25. Integer suffix-graph potentials give the lower bounds, periodic words attain each density, and self-contained Python scripts and certificates verify every table and rebuild the PDF.</p>"
+}

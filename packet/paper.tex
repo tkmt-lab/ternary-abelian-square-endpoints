@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=1in]{geometry}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfobjcompresslevel=0
+\pdfcompresslevel=1
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\title{How often must a short abelian square end\\in a ternary word?}
+\author{Tatsuhiko Takimoto}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Mark a position in a finite ternary word if an abelian square of half-length
+at most $h$ ends there. Multiple squares at the same position leave a single
+mark. For $h=1,2,3$ one can avoid every mark. For $h=4,5,6$ the minimum
+asymptotic density of marks is $2/13$, and for $h=7$ it is $2/9$.
+An integer potential on a suffix graph gives the lower bound, and a periodic
+word attains each density. We also determine the minimum number $M_h(n)$
+of marks at every length. The three sequences for $h=4,5,6$ coincide.
+At $h=7$ the minimum increases by two every nine letters from length 48
+onward. The sharp uniform inequality $9M_7(n)\ge 2n-23$ first becomes an
+equality at length 25.
+\end{abstract}
+\section{Counting right endpoints}
+Let $A=\{0,1,2\}$ and write $\Psi(u)=(|u|_0,|u|_1,|u|_2)$. Fix a positive integer $h$. In
+$w\in A^n$, mark $i$ if for some integer $1\le k\le h$ with $2k\le i\le n$,
+\[
+ \Psi(w_{i-2k+1}\cdots w_{i-k})=\Psi(w_{i-k+1}\cdots w_i).
+\]
+Let $N_h(w)$ count the distinct marked positions and
+$M_h(n)=\min_{w\in A^n}N_h(w)$. All positions are one-based. Factors lie
+entirely in the linear word, and a word may use any subset of $A$.
+The empty word has score zero. In $0000$ at $h=2$, four matching factors
+end at just three positions, since both half-lengths mark position four.
+
+\medskip\noindent\textbf{Theorem 1 (density).}
+Fix an integer $1\le h\le7$. For the common ratio $\lambda=a/b=q/p$ in
+Table 1, every integer $n\ge0$ satisfies
+\[
+ \lambda n-(2h-1)\ \le\ M_h(n)\ \le\ \lfloor\lambda n\rfloor .
+\]
+Consequently $\lim_{n\to\infty} M_h(n)/n=\lambda$.
+
+\newpage
+\section{Construction and proof of the density bounds}
+\begin{center}
+\textbf{Table 1.} Suffix graph, integer lower certificate and periodic upper witness.\\[5pt]
+\input{tables/density.tex}
+\end{center}
+Put $L=2h-1$. The vertices are all $v\in A^L$. An edge appends
+$x\in A$ and moves to the last $L$ letters $u$ of $vx$. Its cost $c$
+is one exactly when the last position of $vx$ is marked. For $n\ge L$,
+the first $L$ letters and the $n-L$ edge letters determine the word.
+Its score is the initial score plus the sum of the edge costs. Each
+eligible square ending at an appended letter fits within the edge window.
+
+\paragraph{Lower bound.}
+For each row an integer potential $P$ satisfies
+$bc-a+P(u)-P(v)\ge0$ on every edge. Summation along a path of length $m$
+gives $b\sum c\ge am+P(v_0)-P(v_m)$. A maximum-potential vertex can
+reach a minimum-potential vertex by appending the latter's $L$ letters.
+The total cost is at most $L$, hence $\max P-\min P\le(b-a)L$.
+Taking $m=n-L$ and using the nonnegative initial score yields
+$bN_h(w)\ge an-bL$. For $n=L$ the edge sum is empty, and for
+$n<L$ nonnegativity suffices.
+
+\paragraph{Upper bound.}
+Repeat the row's witness block of length $p$ in both directions.
+Exactly $q$ residues in one period are marks, including matches across
+the join. Averaging the number of periodic marks in a length-$n$ cut over
+all $p$ starting phases gives $nq/p$. Dropping factors that extend left
+of the cut can only remove marks, so one linear cut has at most
+$\lfloor nq/p\rfloor$ marks. The integer checks compute $q$ and verify the
+edge inequalities separately at each cap. The two bounds divided by $n>0$
+give the limit for fixed $h$.
+
+\paragraph{Relation to earlier work.}
+Harju, K\"arki and Nowotka [1] count positions starting ordinary squares
+in binary words. Simpson [2] studies abelian squares, including counts of
+distinct square words. Periodizing adaptations of Simpson's words and
+checking the joins gives the seven upper coefficients. In particular, the
+first nine letters of Simpson's eighteen-letter example give a period with
+two marked phases at cap seven. The discrete
+length-eight avoidance fact discussed by Salo, Vukusic and Wilson [3],
+together with the finite check of all 324 ordered pairs of length-seven
+avoiders, gives at least two marked ends in any length-fourteen word for
+$h\ge4$. Indeed the first and last eight letters can share only position
+eight as a marked end. A word with just that mark must have two avoiding
+seven-letter halves. None of their ordered joins has so few marks. Windows spaced thirteen letters apart have disjoint possible
+ends. This argument supplies the lower coefficient $2/13$ at $h=7$.
+The sharper lower coefficient there uses the whole suffix graph.
+For longer factors, Rao and Rosenfeld [4, Theorem~10] constructed an
+infinite ternary word avoiding all abelian squares of half-length at least
+six. Their construction allows shorter squares. The 2023 survey by Fici
+and Puzynina [5, Conjecture~20] records as open M\"akel\"a's conjecture
+that an infinite ternary word can avoid every abelian square of half-length
+at least two.
+
+\newpage
+\section{A sharp finite-length bound}
+\noindent\textbf{Theorem 2.}
+For $h=7$, the smallest integer $C$ for which $9M_7(n)\ge 2n-C$ at
+every integer $n\ge0$ is $23$.
+
+\paragraph{Construction and proof.}
+Assign every initial word $v\in A^{13}$ the cost $H(v)=9N_7(v)-26$.
+The integer labels $d$ obey, at every vertex and on every outgoing edge,
+\[
+ -23\le d(v)\le H(v),\qquad d(u)\le d(v)+9c-2.
+\]
+Thus for every $n\ge13$, $9N_7(w)-2n=H(v_0)+\sum(9c-2)\ge
+d(v_{n-13})\ge-23$. For lengths zero through twelve the minimum score
+is zero through length seven and one thereafter. This covers the short
+words. The word \texttt{2021011202120010212201020} has marked ends
+$7,14,20$ for half-length one, and $20$ for half-length seven. No other
+half-length contributes. Thus $9N_7(w)=27=2\cdot25-23$.
+
+\section{Exact values at every length}
+For $h\le3$ Theorem 1 gives $M_h(n)=0$. For $h=4,5,6$ one has
+$M_h(0)=0$, and for every integer $n\ge1$,
+\[
+ M_4(n)=M_5(n)=M_6(n)
+ =\left\lfloor(n+5)/13\right\rfloor+\left\lfloor(n-1)/13\right\rfloor .
+\]
+For $h=7$ the base values appear in Table 3. For $n=48+9q+t$ with
+integers $q\ge0$ and $0\le t<9$, one has $M_7(n)=M_7(48+t)+2q$.
+\begin{center}
+\textbf{Table 2.} Base lengths for each minimum at caps four to six.\\[4pt]
+\input{tables/small.tex}\\[10pt]
+\textbf{Table 3.} Base lengths and minima at cap seven.\\[4pt]
+\input{tables/large.tex}
+\end{center}
+
+\newpage
+\paragraph{Proof of the formulas.}
+For $n\ge L$, minimize over words ending in each particular suffix $u$,
+and call the result $D_n(u)$. Deleting the last letter of a minimizer
+and, conversely, extending a minimizing predecessor give
+\[
+ D_L(v)=N_h(v),\qquad
+ D_{n+1}(u)=\min_{v\xrightarrow{x}u}\bigl(D_n(v)+c(v,x)\bigr).
+\]
+The scalar minimum is $\min_u D_n(u)$. Adding an integer to every entry
+commutes with this update. At caps $4,5,6,7$ respectively the pairs
+$(r,s)=(17,30),(19,32),(23,36),(48,57)$ satisfy $D_s=D_r+2$ at every
+suffix. Induction therefore extends $M_h(n+s-r)=M_h(n)+2$ to every
+$n\ge r$. For the first three pairs, Table 2 and this extension agree
+with the floor formula through length 35 (positive lengths). The floor
+formula increases by two under a shift of thirteen, so one common period
+from length 23 proves the identity throughout the tail. At cap seven
+the last pair and Table 3 give the stated division into residues.
+
+For caps four through six, the scalar shift by thirteen starts at length
+one: at zero the shift adds only one. If an eventual shift by $p>0$ adds an
+integer $k$, iteration gives $k/p=2/13$, forcing $13\mid p$. For the full
+suffix vectors the same shift starts at lengths 17, 19 and 23 respectively.
+In each preceding pair at least one component differs by three.
+
+\paragraph{Corollary (attainment).}
+For $h=4,5,6$, the least integer $C$ with $13M_h(n)\ge2n-C$ at every
+length is $14$. Equality is attained precisely at lengths $7+13q$,
+$q\ge0$. Indeed for $n=1+13q+t$, $0\le t<13$, the deficit is
+$2+2t-13\,\mathbf{1}_{t\ge7}$, maximized only at $t=6$. The empty
+word has deficit zero. At cap seven, the deficit $2n-9M_7(n)$ equals
+23 below length 48 precisely at $25,34,43$ and in the next nine
+lengths only at 52. The recurrence preserves this deficit, giving
+precisely $25+9q$ for $q\ge0$. Each minimum is attained since $A^n$ is
+finite and nonempty.
+
+\paragraph{Boundary checks.}
+At length zero the positive-length floor formula would give $-1$.
+At cap seven lengths $47,48,56,57$ give $8,9,10,11$. In the witness
+for Theorem 2, counting position 20 twice would lose sharpness.
+With the position counted once, $C=22$ fails since $27<28$.
+
+\paragraph{Scope and verification.}
+The finite certificates supply the numerical inputs to the path and
+induction arguments. The accompanying Lean statements give the general
+conditional bounds and limit. The numerical instances are checked by
+integer computation. The results concern caps one through seven.
+Codex assisted with computation, checking and preparation of the
+manuscript. The author is responsible for its contents.
+
+\small
+\begin{enumerate}
+\item T. Harju, T. K\"arki and D. Nowotka. The Number of Positions Starting a Square in Binary Words. \emph{Electron. J. Combin.} 18 (2011), P6. doi:10.37236/493.
+\item J. Simpson. Solved and Unsolved Problems about Abelian Squares. arXiv:1802.04481v1 (2018).
+\item V. Salo, I. Vukusic and C. Wilson. Avoiding Abelian Squares with Three Colours in the Continuous Setting. arXiv:2610.28376v1 (2026).
+\item M. Rao and M. Rosenfeld. Avoiding Two Consecutive Blocks of Same Size and Same Sum over $\mathbb{Z}^2$. \emph{SIAM J. Discrete Math.} 32 (2018), 2381--2397. arXiv:1511.05875v2.
+\item G. Fici and S. Puzynina. Abelian Combinatorics on Words: a Survey. \emph{Comput. Sci. Rev.} 47 (2023), 100532. arXiv:2207.09937v2.
+\end{enumerate}
+\end{document}

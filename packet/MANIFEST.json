@@ -1,0 +1,94 @@
+{
+  "files": [
+    {
+      "path": "Lean-statements.md",
+      "bytes": 1370,
+      "sha256": "a54c608881798ddf43bdff840c6cd4b67b6a82ade580b1376a851f3a19969d7b"
+    },
+    {
+      "path": "REPRODUCE.md",
+      "bytes": 2507,
+      "sha256": "714957ed443f1dfdaae15d097614cfb58d1a925acf9e7b839d4c5a3ce661a3fa"
+    },
+    {
+      "path": "Statements.lean",
+      "bytes": 2928,
+      "sha256": "d3b914275082fa4a9bb0788dd092d3ba282f3b4b9a1f462169335565e2e5687c"
+    },
+    {
+      "path": "VERIFY.md",
+      "bytes": 869,
+      "sha256": "8b42e5369996c20359f98db672676a3c0d39feb7e6943408675eb79900edf404"
+    },
+    {
+      "path": "certificates/boundary.txt.gz",
+      "bytes": 507925,
+      "sha256": "a098b692917e8c124fb5843dd8e83a99bb729d25ec3ca08988de949ad442180a"
+    },
+    {
+      "path": "certificates/periods.tsv",
+      "bytes": 249,
+      "sha256": "ab2e3fdbb5096694499ba21227436bb66eacae1c9a87aedec8184177e5e26364"
+    },
+    {
+      "path": "certificates/potentials.txt",
+      "bytes": 3587233,
+      "sha256": "63621f37d727f4dc8fd51009bf43501e4f731019e5089f72b1a0cd21d86dc1be"
+    },
+    {
+      "path": "claims.json",
+      "bytes": 10865,
+      "sha256": "474a5252e4c571c9f0af588b63b9c1962d2b7603eecf9c57ce831a4cbe573a47"
+    },
+    {
+      "path": "compute.py",
+      "bytes": 13374,
+      "sha256": "a86e7770bb9c4ef3aaa51209d58e03190553ef4e34efb4895139c52185fe9de6"
+    },
+    {
+      "path": "paper.pdf",
+      "bytes": 218215,
+      "sha256": "b0c001a03ec1ce453aff7744010279f91d871240f0cd93d86714e401ccf28b83"
+    },
+    {
+      "path": "paper.tex",
+      "bytes": 9996,
+      "sha256": "574b05cab1f2ecfbd2ca5689853cda9cee4bdc026f40aafbd8be4bc7cb60af88"
+    },
+    {
+      "path": "tables/base.tsv",
+      "bytes": 1055,
+      "sha256": "7111d8ed13b380da951909b189083a5805f4e5ffcbbaa285a36c6548c655bdf9"
+    },
+    {
+      "path": "tables/density.tex",
+      "bytes": 328,
+      "sha256": "e60a5268642097af28daff4b975bc6f105975c5e29e7db9e1b571da294283902"
+    },
+    {
+      "path": "tables/density.tsv",
+      "bytes": 172,
+      "sha256": "d07c2acc7af4c3f6cfa612070e1f33ce7c2f0eb6cd318ad7388e38131193179b"
+    },
+    {
+      "path": "tables/large.tex",
+      "bytes": 225,
+      "sha256": "2a71c8032bf9bfb9c605e0a4d74561a23efbf1267fef212dcf03386d25afec13"
+    },
+    {
+      "path": "tables/layers.tsv",
+      "bytes": 89,
+      "sha256": "ad321c67b1a832317f80b97286052a106164f31e916165ccf492d535bd89841c"
+    },
+    {
+      "path": "tables/small.tex",
+      "bytes": 277,
+      "sha256": "7fd47b005c5edd9378a3b4769216cb4c5aa313f023f1bffaa1bcb41985b72b77"
+    },
+    {
+      "path": "verify_manifest.py",
+      "bytes": 2561,
+      "sha256": "7c46bdb4dc6c93efbe57a0cf355c70f02d04b6f2c5c0f4b760a12921446819bd"
+    }
+  ]
+}
