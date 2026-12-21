@@ -1,0 +1,9 @@
+Copyright 2026 Tatsuhiko Takimoto.
+
+Code (*.py, *.lean) and the CI workflow: Apache License 2.0 (Apache-2.0.txt).
+
+Manuscript, original text, documentation and data (TeX, PDF, Markdown, JSON, TSV, certificates) and CITATION.cff: Creative Commons Attribution 4.0 International (CC-BY-4.0.txt).
+
+Embedded fonts in packet/paper.pdf (Computer Modern / AMS fonts) retain their respective upstream licenses.
+
+Cited third-party publications are not redistributed.
